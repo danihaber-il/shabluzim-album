@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אלבום השבלוזים 🐌</title>
+<meta property="og:title" content="אלבום השבלוזים 🐌">
+<meta property="og:description" content="כל התמונות שלנו במקום אחד. מעלים, וזה נשמר.">
+<meta name="theme-color" content="#ff7a45">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#2b2a33;--muted:#7a7684;--main:#ff7a45;--main2:#ffb347;--green:#3bb273;--line:#f0e3cf}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,var(--main),var(--main2));color:#fff;text-align:center;padding:34px 16px 54px}
+header h1{margin:0 0 6px;font-size:clamp(25px,6vw,40px)}
+header p{margin:0;opacity:.95;font-size:17px}
+.snail{font-size:52px;display:inline-block;animation:crawl 4s ease-in-out infinite}
+@keyframes crawl{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
+main{max-width:980px;margin:-34px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(80,50,10,.08)}
+.card h2{margin:0 0 4px;font-size:20px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:15px}
+input[type=text],textarea{width:100%;padding:12px 14px;font-size:16px;border:2px solid var(--line);border-radius:12px;font-family:inherit;background:#fffdf9;color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--main)}
+textarea{resize:vertical;min-height:52px}
+.pick{display:block;margin-top:12px;border:2px dashed var(--line);border-radius:14px;padding:18px 12px;text-align:center;cursor:pointer;background:#fffdf9;transition:border-color .15s,background .15s}
+.pick:hover,.pick.on{border-color:var(--main);background:#fff7ef}
+.pick b{display:block;font-size:17px;margin-bottom:2px}
+.pick span{color:var(--muted);font-size:14px}
+.pick input{display:none}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;font-size:16px;font-weight:700}
+.primary{background:var(--main);color:#fff;padding:13px 20px;margin-top:14px;width:100%}
+.primary:disabled{opacity:.6}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
+.msg.ok{display:block;background:#e5f7ec;color:#1d7a48}
+.msg.err{display:block;background:#fde8e6;color:#b3261e}
+.msg.info{display:block;background:#fff4e2;color:#8a5a12}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.count{color:var(--muted);font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:14px}
+.gallery figure{margin:0;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(80,50,10,.18);transform:rotate(-1.1deg);background:#f3ead9;cursor:pointer;aspect-ratio:1/1}
+.gallery figure:nth-child(even){transform:rotate(1.1deg)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figure .cap{position:absolute;inset:auto 0 0 0;padding:14px 8px 6px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));display:none}
+.gallery figure:hover .cap{display:block}
+.empty{color:var(--muted);text-align:center;padding:26px 10px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-left:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 34px}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(30,20,10,.92);display:none;z-index:50;padding:14px;overflow:auto}
+.lb.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.lb img{max-width:100%;max-height:74vh;border-radius:12px;background:#000}
+.lb .meta{color:#fff;text-align:center;max-width:640px;font-size:15px}
+.lb .meta b{font-size:17px}
+.lb .meta small{display:block;color:#c9bfae;margin-top:2px}
+.lb .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.lb button,.lb a{background:#fff;color:#2b2a33;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;border:0}
+.lb .del{background:#b3261e;color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="snail">🐌</div>
+  <h1>אלבום השבלוזים</h1>
+  <p>כל התמונות שלנו במקום אחד. מעלים, וזה נשמר.</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>מעלים תמונה</h2>
+    <p class="sub">אפשר לבחור כמה תמונות בבת אחת. הן נשמרות באלבום של כולם.</p>
+    <label for="who">מי מעלה?</label>
+    <input type="text" id="who" placeholder="השם או הכינוי שלכם" autocomplete="name" maxlength="40">
+    <label for="what">מה קורה בתמונה? (לא חובה)</label>
+    <textarea id="what" placeholder="למשל: הטיול בצפון, יום שישי" maxlength="200"></textarea>
+    <label class="pick" id="pick">
+      <b>בוחרים תמונות</b>
+      <span id="pickText">אפשר גם לצלם עכשיו מהטלפון</span>
+      <input type="file" id="files" accept="image/*" multiple>
+    </label>
+    <button class="primary" id="go">מעלים לאלבום</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <div class="head">
+      <h2>התמונות של כולם</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <div class="empty" id="empty">עוד אין תמונות. תהיו הראשונים 🐌</div>
+  </div>
+</main>
+
+<footer>השבלוזים · האלבום נשמר אוטומטית 🐌</footer>
+
+<div class="lb" id="lb">
+  <img id="lbImg" alt="">
+  <div class="meta">
+    <b id="lbCap"></b>
+    <small id="lbBy"></small>
+    <div class="row">
+      <a id="lbOpen" href="#" target="_blank" rel="noopener">פתיחה בגודל מלא</a>
+      <button id="lbDel" class="del" style="display:none">מחיקה</button>
+      <button id="lbClose">סגירה</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'https://shabluzim-album.pages.dev';
+const $ = (s) => document.querySelector(s);
+const gallery = $('#gallery'), msg = $('#msg'), filesInput = $('#files');
+let photos = [];
+let picked = [];
+
+const TOKENS = 'shabluzim_tokens_v1';
+const NAME = 'shabluzim_name_v1';
+const tokens = () => { try { return JSON.parse(localStorage.getItem(TOKENS) || '{}'); } catch (e) { return {}; } };
+const setToken = (id, t) => { const m = tokens(); m[id] = t; localStorage.setItem(TOKENS, JSON.stringify(m)); };
+const dropToken = (id) => { const m = tokens(); delete m[id]; localStorage.setItem(TOKENS, JSON.stringify(m)); };
+
+function say(text, kind) {
+  msg.textContent = text || '';
+  msg.className = 'msg' + (text ? ' ' + (kind || 'info') : '');
+}
+
+const imgUrl = (p) => API + (p.thumb ? '/t/' : '/i/') + p.id;
+const fullUrl = (p) => API + '/i/' + p.id;
+const fmtDate = (ts) => new Date(ts).toLocaleDateString('he-IL', { day: 'numeric', month: 'short', year: 'numeric' });
+
+function render() {
+  gallery.innerHTML = '';
+  $('#empty').style.display = photos.length ? 'none' : 'block';
+  $('#count').textContent = photos.length ? photos.length + ' תמונות' : '';
+  for (const p of photos) {
+    const fig = document.createElement('figure');
+    const img = document.createElement('img');
+    img.src = imgUrl(p); img.loading = 'lazy'; img.alt = p.caption || 'תמונה של השבלוזים';
+    fig.appendChild(img);
+    if (p.caption) {
+      const c = document.createElement('div');
+      c.className = 'cap'; c.textContent = p.caption;
+      fig.appendChild(c);
+    }
+    fig.onclick = () => openLb(p);
+    gallery.appendChild(fig);
+  }
+}
+
+async function load() {
+  try {
+    const r = await fetch(API + '/api/list', { cache: 'no-store' });
+    const d = await r.json();
+    photos = (d.photos || []);
+    render();
+  } catch (e) {
+    $('#empty').textContent = 'לא הצלחנו לטעון את התמונות. נסו לרענן.';
+    $('#empty').style.display = 'block';
+  }
+}
+
+function openLb(p) {
+  $('#lbImg').src = fullUrl(p);
+  $('#lbCap').textContent = p.caption || '';
+  $('#lbBy').textContent = (p.uploader ? p.uploader + ' · ' : '') + fmtDate(p.ts);
+  $('#lbOpen').href = fullUrl(p);
+  const mine = tokens()[p.id];
+  const del = $('#lbDel');
+  del.style.display = mine ? 'inline-block' : 'none';
+  del.onclick = () => removePhoto(p, mine);
+  $('#lb').classList.add('on');
+}
+$('#lbClose').onclick = () => { $('#lb').classList.remove('on'); $('#lbImg').src = ''; };
+$('#lb').onclick = (e) => { if (e.target.id === 'lb') $('#lbClose').click(); };
+
+async function removePhoto(p, token) {
+  if (!confirm('למחוק את התמונה מהאלבום?')) return;
+  try {
+    const r = await fetch(API + '/api/delete', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: p.id, token })
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'fail');
+    dropToken(p.id);
+    photos = photos.filter((x) => x.id !== p.id);
+    render();
+    $('#lbClose').click();
+    say('התמונה נמחקה.', 'ok');
+  } catch (e) {
+    say('לא הצלחנו למחוק את התמונה.', 'err');
+  }
+}
+
+/* --- בחירת קבצים --- */
+filesInput.onchange = () => {
+  picked = Array.from(filesInput.files || []);
+  $('#pick').classList.toggle('on', picked.length > 0);
+  $('#pickText').textContent = picked.length
+    ? (picked.length === 1 ? 'נבחרה תמונה אחת' : 'נבחרו ' + picked.length + ' תמונות')
+    : 'אפשר גם לצלם עכשיו מהטלפון';
+};
+
+/* --- דחיסה בדפדפן כדי שהכל יישאר קליל --- */
+function loadBitmap(file) {
+  if (window.createImageBitmap) {
+    return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => loadViaImg(file));
+  }
+  return loadViaImg(file);
+}
+function loadViaImg(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const im = new Image();
+    im.onload = () => { URL.revokeObjectURL(url); res(im); };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('decode')); };
+    im.src = url;
+  });
+}
+function toBlob(canvas, q) {
+  return new Promise((res) => canvas.toBlob((b) => res(b), 'image/jpeg', q));
+}
+async function shrink(src, maxSide, q) {
+  const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+  const scale = Math.min(1, maxSide / Math.max(w, h));
+  const cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+  const c = document.createElement('canvas');
+  c.width = cw; c.height = ch;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch);
+  ctx.drawImage(src, 0, 0, cw, ch);
+  return { blob: await toBlob(c, q), w: cw, h: ch };
+}
+
+async function uploadOne(file, who, what, i, total) {
+  let full = file, thumb = null, w = 0, h = 0;
+  try {
+    const src = await loadBitmap(file);
+    const big = await shrink(src, 1600, 0.82);
+    const small = await shrink(src, 480, 0.7);
+    if (big.blob) { full = new File([big.blob], 'photo.jpg', { type: 'image/jpeg' }); w = big.w; h = big.h; }
+    if (small.blob) thumb = new File([small.blob], 'thumb.jpg', { type: 'image/jpeg' });
+    if (src.close) src.close();
+  } catch (e) { /* מעלים את המקור כמו שהוא */ }
+
+  const fd = new FormData();
+  fd.append('photo', full);
+  if (thumb) fd.append('thumb', thumb);
+  fd.append('uploader', who);
+  fd.append('caption', what);
+  fd.append('w', w);
+  fd.append('h', h);
+
+  const r = await fetch(API + '/api/upload', { method: 'POST', body: fd });
+  const d = await r.json().catch(() => ({}));
+  if (!d.ok) throw new Error(d.error || 'fail');
+  setToken(d.id, d.token);
+  return d;
+}
+
+const ERRORS = {
+  too_big: 'אחת התמונות גדולה מדי (עד 8MB).',
+  not_image: 'אחד הקבצים לא נראה כמו תמונה.',
+  no_name: 'צריך לכתוב מי מעלים.',
+  full: 'האלבום הגיע למגבלת המקום. כדאי למחוק כמה תמונות.',
+  decode: 'לא הצלחנו לקרוא את התמונה.'
+};
+
+$('#go').onclick = async () => {
+  const who = $('#who').value.trim();
+  const what = $('#what').value.trim();
+  if (!who) { say('קודם כל — מי אתם?', 'err'); $('#who').focus(); return; }
+  if (!picked.length) { say('לא נבחרו תמונות.', 'err'); return; }
+  localStorage.setItem(NAME, who);
+
+  const btn = $('#go');
+  btn.disabled = true;
+  let done = 0;
+  try {
+    for (let i = 0; i < picked.length; i++) {
+      say('מעלה ' + (i + 1) + ' מתוך ' + picked.length + '…', 'info');
+      await uploadOne(picked[i], who, what, i, picked.length);
+      done++;
+    }
+    say(done === 1 ? 'התמונה עלתה לאלבום 🐌' : done + ' תמונות עלו לאלבום 🐌', 'ok');
+    picked = []; filesInput.value = '';
+    $('#pickText').textContent = 'אפשר גם לצלם עכשיו מהטלפון';
+    $('#pick').classList.remove('on');
+    $('#what').value = '';
+    await load();
+  } catch (e) {
+    const t = ERRORS[e.message];
+    say((done ? done + ' עלו, אבל ' : '') + (t || 'משהו השתבש בהעלאה. נסו שוב.'), 'err');
+    if (done) await load();
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+$('#who').value = localStorage.getItem(NAME) || '';
+load();
+</script>
+</body>
+</html>
