@@ -261,6 +261,8 @@ async function uploadOne(file, who, what, i, total) {
   const d = await r.json().catch(() => ({}));
   if (!d.ok) throw new Error(d.error || 'fail');
   setToken(d.id, d.token);
+  d.thumb = !!thumb;
+  d.w = w; d.h = h;
   return d;
 }
 
@@ -285,7 +287,9 @@ $('#go').onclick = async () => {
   try {
     for (let i = 0; i < picked.length; i++) {
       say('מעלה ' + (i + 1) + ' מתוך ' + picked.length + '…', 'info');
-      await uploadOne(picked[i], who, what, i, picked.length);
+      const d = await uploadOne(picked[i], who, what, i, picked.length);
+      photos.unshift({ id: d.id, ts: d.ts, uploader: who, caption: what, w: d.w || 0, h: d.h || 0, sz: 0, thumb: d.thumb });
+      render();
       done++;
     }
     say(done === 1 ? 'התמונה עלתה לאלבום 🐌' : done + ' תמונות עלו לאלבום 🐌', 'ok');
@@ -293,11 +297,9 @@ $('#go').onclick = async () => {
     $('#pickText').textContent = 'אפשר גם לצלם עכשיו מהטלפון';
     $('#pick').classList.remove('on');
     $('#what').value = '';
-    await load();
   } catch (e) {
     const t = ERRORS[e.message];
     say((done ? done + ' עלו, אבל ' : '') + (t || 'משהו השתבש בהעלאה. נסו שוב.'), 'err');
-    if (done) await load();
   } finally {
     btn.disabled = false;
   }
